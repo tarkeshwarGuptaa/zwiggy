@@ -1,13 +1,23 @@
 {
-  "/swiggy-api": {
+  "/swiggy-api/dapi": {
     "target": "https://www.swiggy.com",
     "changeOrigin": true,
     "pathRewrite": {
       "^/swiggy-api": ""
     },
-
     "headers": {
-      "User-agent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.swiggy.com/"
+    }
+  },
+  "/swiggy-api/mapi": {
+    "target": "https://www.swiggy.com",
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/swiggy-api": ""
+    },
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36",
       "Referer": "https://www.swiggy.com/"
     }
   }

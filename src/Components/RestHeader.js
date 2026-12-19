@@ -2,28 +2,30 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router";
 
 export default function RestHeader() {
-  const cartCount = useSelector(state=>state.cart.cartCount);
-  
+  const cartCount = useSelector((state) => state.cart.cartCount);
+
   return (
     <div className="sticky top-0 z-50 w-full h-20 bg-white flex items-center">
       <div className="w-full max-w-300 mx-auto px-5 flex items-center justify-between">
         <div className="flex items-center gap-8">
-          <svg
-            className="w-10 h-10"
-            viewBox="0 0 100 100"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect width="100" height="100" rx="24" fill="#ff5200" />
-            <path
-              d="M50 15C33.4315 15 20 28.4315 20 45C20 63.5 42 82.5 48.5 87.8C49.4 88.5 50.6 88.5 51.5 87.8C58 82.5 80 63.5 80 45C80 28.4315 66.5685 15 50 15ZM50 56C43.9249 56 39 51.0751 39 45C39 38.9249 43.9249 34 50 34C56.0751 34 61 38.9249 61 45C61 51.0751 56.0751 56 50 56Z"
-              fill="white"
-            />
-            <circle cx="50" cy="45" r="5" fill="#FC8019" />
-          </svg>
-          <span className="text-2xl font-extrabold text-[#ff5200] ">
-            swiggy
-          </span>
+          <Link to="/" className="flex items-center gap-2 shrink-0">
+            <svg
+              className="w-10 h-10"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="100" height="100" rx="24" fill="#ff5200" />
+              <path
+                d="M50 15C33.4315 15 20 28.4315 20 45C20 63.5 42 82.5 48.5 87.8C49.4 88.5 50.6 88.5 51.5 87.8C58 82.5 80 63.5 80 45C80 28.4315 66.5685 15 50 15ZM50 56C43.9249 56 39 51.0751 39 45C39 38.9249 43.9249 34 50 34C56.0751 34 61 38.9249 61 45C61 51.0751 56.0751 56 50 56Z"
+                fill="white"
+              />
+              <circle cx="50" cy="45" r="5" fill="#FC8019" />
+            </svg>
+            <span className="text-2xl font-extrabold text-[#ff5200] ">
+              swiggy
+            </span>
+          </Link>
 
           <button className="flex items-center gap-2 text-sm cursor-pointer group bg-transparent border-none p-0 text-left">
             <span className="text-[#686B78] max-w-55 truncate font-normal">
@@ -40,10 +42,12 @@ export default function RestHeader() {
             </svg>
           </button>
         </div>
-        
+
         <div className="flex items-center">
-          <Link to="/checkout">
-          <button className="flex items-center gap-2.5 font-semibold text-base text-[#282C3F] px-3 py-2 rounded-lg hover:text-[#ff5200] hover:bg-[#FFF3EA] transition-all bg-transparent border-none cursor-pointer">
+          <Link
+            to="/checkout"
+            className="flex items-center gap-2.5 font-semibold text-base text-[#282C3F] px-3 py-2 rounded-lg hover:text-[#ff5200] hover:bg-[#FFF3EA] transition-all cursor-pointer"
+          >
             <div className="relative flex items-center">
               {/* Shopping Bag Cart Icon */}
               <svg
@@ -64,7 +68,6 @@ export default function RestHeader() {
               )}
             </div>
             <span>Cart</span>
-          </button>
           </Link>
         </div>
       </div>

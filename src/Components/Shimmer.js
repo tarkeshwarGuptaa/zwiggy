@@ -87,8 +87,6 @@ export default function Shimmer() {
           <div className="w-[95%] h-4 bg-gray-200 mx-auto mt-1 rounded"></div>
           <div className="w-[95%] h-4 bg-gray-200 mx-auto mt-1 rounded"></div>
         </div>
-
-
       </div>
     </div>
   );

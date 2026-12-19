@@ -1,30 +1,31 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchRestaurants } from "../store/slices/restaurantSlice.js";
 import RestaurantCard from "./RestaurantCard.js";
 import Shimmer from "./Shimmer.js";
 
 export default function Restaurant() {
-  const [restData, setRestData] = useState([]);
+  const dispatch = useDispatch();
+  const { list: restData, loading, error } = useSelector(
+    (state) => state.restaurants,
+  );
 
   useEffect(() => {
-    async function fetchData() {
-      const targetUrl =
-        "/swiggy-api/dapi/restaurants/list/v5?lat=26.4944595&lng=80.27963369999999&is-seo-homepage-enabled=true";
-
-      const response = await fetch(targetUrl);
-      const data = await response.json();
-      //just check please cards index either 1 or 2 working
-
-      setRestData(
-        data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
-          ?.restaurants
-      );
+    if (restData.length === 0 && !loading && !error) {
+      dispatch(fetchRestaurants());
     }
+  }, [restData.length, loading, error, dispatch]);
 
-    fetchData();
-  }, []);
-
-  if (restData.length == 0) {
+  if (loading || (restData.length === 0 && !error)) {
     return <Shimmer></Shimmer>;
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-[80%] container mx-auto mt-20 text-red-600 text-lg font-medium">
+        Failed to load restaurants: {error}
+      </div>
+    );
   }
 
   return (
@@ -33,7 +34,7 @@ export default function Restaurant() {
         Restaurants with online food delivery
       </div>
       <div className="flex flex-wrap gap-8">
-        {restData.map((restInfo) => (
+        {restData?.map((restInfo) => (
           <RestaurantCard
             key={restInfo.info.id}
             restInfo={restInfo}

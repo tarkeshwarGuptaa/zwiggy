@@ -10,15 +10,14 @@ export default function RestMenu() {
 
   useEffect(() => {
     async function fetchMenu() {
-
-      const targetUrl = `/swiggy-api/mapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=26.4944595&lng=80.27963369999999&restaurantId=${restId}`;
-
+      //need to inspect to match latest swiggy api
+      const targetUrl = `/swiggy-api/mapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=26.4944595&lng=80.27963369999999&restaurantId=${restId}&catalog_qa=undefined&submitAction=ENTER`;
       const response = await fetch(targetUrl);
       const data = await response.json();
       setMenuData(
-        data?.data?.cards[5]?.groupedCard?.cardGroupMap?.REGULAR?.cards.slice(
+        data?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards?.slice(
           1,
-          8,
+          15,
         ),
       );
     }
@@ -47,7 +46,7 @@ export default function RestMenu() {
         <MenuCard
           key={menuItem?.card?.card?.title}
           menuItem={menuItem?.card?.card}
-          foodSelected = {selected}
+          foodSelected={selected}
         ></MenuCard>
       ))}
     </div>
